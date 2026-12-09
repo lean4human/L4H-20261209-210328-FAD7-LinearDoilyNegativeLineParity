@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-210328-FAD7-LinearDoilyNegativeLineParity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $N\\ge 2$, let $V=(\\mathbb{F}_2^2)^N$ with the symplectic pairing\n$$\nB(u,v)=\\sum_{j=1}^{N}(x_jt_j+z_jy_j),\\qquad u_j=(x_j,z_j),\\quad v_j=(y_j,t_j).\n$$\nA linear $N$-qubit doily is the geometry of a four-dimensional subspace $U\\le V$ on which $B$ is nondegenerate. The points are the nonzero vectors of $U$. The lines are the unordered triples $\\{u,v,u+v\\}$ for distinct nonzero $u,v\\in U$ with $B(u,v)=0$.\n\nLabel each point $w$ by the tensor product $P(w)$ of its single-qubit Pauli matrices, using $(0,0)\\mapsto I$, $(1,0)\\mapsto X$, $(0,1)\\mapsto Z$ and $(1,1)\\mapsto Y=\\mathrm{i}XZ$, with the canonical unsigned representatives. A line is negative if the ordinary matrix product $P(u)P(v)P(u+v)$ is $-I_{2^N}$. The three matrices commute.\n\nProve that for every $N\\ge 2$ every linear $N$-qubit doily has an odd number of negative lines.",
+          "title": "Muller–Saniga–Giorgetti–de Boutray–Holweck conjecture on odd negative-line counts in linear doilies",
+          "value": "Odd parity gives a uniform constraint on negative-line configurations for linear doilies at every allowed qubit count, extending the pattern from small-rank classifications."
+        },
+        "zh": {
+          "statement": "对每个整数 $N\\ge 2$，令 $V=(\\mathbb{F}_2^2)^N$，其辛配对为\n$$\nB(u,v)=\\sum_{j=1}^{N}(x_jt_j+z_jy_j),\\qquad u_j=(x_j,z_j),\\quad v_j=(y_j,t_j).\n$$\n线性 $N$ 量子比特 doily 由四维子空间 $U\\le V$ 给出，其中 $B$ 在 $U$ 上的限制非退化。它的点是 $U$ 的非零向量。它的线是无序三元集 $\\{u,v,u+v\\}$，其中 $u,v\\in U$ 非零且互异，并且 $B(u,v)=0$。\n\n将每个点 $w$ 标记为对应的单量子比特泡利矩阵的张量积 $P(w)$。局部标记取标准无附加符号的代表元 $(0,0)\\mapsto I$、$(1,0)\\mapsto X$、$(0,1)\\mapsto Z$、$(1,1)\\mapsto Y=\\mathrm{i}XZ$。一条线称为负线，当且仅当通常的矩阵乘积 $P(u)P(v)P(u+v)$ 等于 $-I_{2^N}$。同一条线上的三个矩阵两两可交换。\n\n证明对每个 $N\\ge 2$，每个线性 $N$ 量子比特 doily 的负线数都是奇数。",
+          "title": "Muller、Saniga、Giorgetti、de Boutray 与 Holweck 的线性 doily 负线数奇性猜想",
+          "value": "奇性把低秩分类中观察到的规律推广到所有允许的量子比特数，统一约束线性 doily 的负线配置。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Axel Muller",
+          "Metod Saniga",
+          "Alain Giorgetti",
+          "Henri de Boutray",
+          "Frédéric Holweck"
+        ],
+        "locator": "§5.4, “Specific behavior of linear doilies”, printed and PDF p. 18, Property (a) and the conjecture extending it to every N ≥ 2. The definition of a linear doily is in §2.2 (p. 5). The pairing, Pauli labels and negative-line convention are in §1, Eqs. (1)–(3) (pp. 2–3).",
+        "path": "README.md",
+        "prior_credit": "The five authors observe odd parity for linear doilies in their three-, four- and five-qubit results and conjecture it for every N ≥ 2 in §5.4. The TrureTuring team proves the full conjecture in D5.S3.Quantum.Contextuality.LinearDoilyNegativeLineParity.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "revision": "50ed15f31486de634d2da8c200c4272f792f64be",
+        "sha256": "6a1f64004b7c8821ade6fd62ebfc6affb1c1d334697e809d24c6efca164f3fa7"
+      },
+      "state": "preparing",
+      "target_digest": "4802127aeca20efc27f7f6ca63aa646664b4d6668294820fc39784293cb5e31b"
+    }
+  }
 }
