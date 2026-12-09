@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Every integer in the source range N ≥ 2 is represented by a natural number. At N = 2 the ambient binary dimension is four.",
+      "clause": "ambient-domain",
+      "conclusion": "The ambient space has binary dimension 2N. Its choice fixes the domain throughout the odd-count assertion.",
+      "definitions": "A word indexed by Fin N assigns a pair of binary coordinates to every qubit. The word space is the N-fold product of the binary plane.",
+      "dependencies": "The Lean ambient type uses Fin N, ZMod 2 and the pointwise module structure underlying Submodule.",
+      "hypotheses": "The implication 2 ≤ N imposes the lower bound before choosing U. The doily predicate supplies dimension and nondegeneracy separately.",
+      "nonvacuity": "For every N ≥ 2 the subspace supported on the first two qubits has dimension four and nondegenerate pairing.",
+      "quantifiers": "The two universal binders range over each admissible qubit count N and every subspace U of the associated ambient space.",
+      "scope_and_credit": "Section 1 defines the binary ambient space and §5.4 of the five-author paper specifies the all-qubit lower bound for Property (a).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Fin N sum uses positions numbered from zero, while the displayed sum numbers the same N positions starting from one.",
+      "clause": "symplectic-pairing",
+      "conclusion": "The displayed form equals the Lean form by relabeling bound variables and indexing. Its zero values select commuting observables.",
+      "definitions": "The first and second projections of the two labels give the cross-products x_j t_j and z_j y_j. Addition takes place in ZMod 2.",
+      "dependencies": "Equation (1) supplies the form, and equations (2)–(3) give the pairing of coordinates into local labels. Lean sums in the binary field.",
+      "hypotheses": "Equation (1) uses subtraction for the second cross-term. In characteristic two this is addition, and swapping both local pairs preserves the sum.",
+      "nonvacuity": "On the first two qubits the coordinate vectors for the first and second component of a qubit have pairing one.",
+      "quantifiers": "For each N the form takes any two ambient words and sums their local pairings over every qubit.",
+      "scope_and_credit": "The coordinate convention in the source is equivalent under a simultaneous swap at each qubit. This identifies both the form and the labels.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 2 a four-dimensional U is the full word space. For larger N the same definition applies to each qualifying embedding.",
+      "clause": "linear-doily",
+      "conclusion": "Conversely the fifteen nonzero points and totally isotropic lines of a nondegenerate binary four-space form W(3,2), an embedded linear doily.",
+      "definitions": "A linearly embedded doily spans a projective PG(3,2). Over the binary field its fifteen points exhaust the nonzero vectors of a four-space.",
+      "dependencies": "This correspondence uses the source definition of a linear doily in §2.2, the incidence of GQ(2,2) and the commutation rule in §1.",
+      "hypotheses": "A nonzero radical point would be collinear with the other fourteen points by the source commutation rule. A doily point has six collinear neighbors.",
+      "nonvacuity": "Vectors with the last N minus two coordinates zero give a four-space with the standard form of the two-qubit ambient space.",
+      "quantifiers": "The property applies to each subspace U whose restricted form satisfies the radical implication for every u and every test vector w in U.",
+      "scope_and_credit": "The finrank and radical conditions capture the source linear class. The separate class of doilies spanning PG(4,2) has its own source definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero word labels the total identity and is removed. A nonzero point may still have identity factors at individual qubits.",
+      "clause": "projective-points",
+      "conclusion": "The filter returns exactly the projective point set of the span, with one element per point.",
+      "definitions": "Over the field of two elements every one-dimensional vector subspace has exactly one nonzero representative.",
+      "dependencies": "The finite ambient word type supports Finset.univ. The binary field identifies nonzero representatives with projective points.",
+      "hypotheses": "The two tests require membership in U and a nonzero vector. The membership test uses the specified embedding.",
+      "nonvacuity": "A binary vector space of dimension four has sixteen vectors, leaving fifteen projective points after the zero vector is removed.",
+      "quantifiers": "For each admissible U the point predicate tests every word in the finite ambient word space.",
+      "scope_and_credit": "The point model follows §1 and the PG(3,2) span in §2.2. The finite set is the Lean representation of these source points.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A pair with a zero member or two equal members cannot generate three distinct nonzero points. Nonisotropic projective lines fail the pairing condition.",
+      "clause": "isotropic-lines",
+      "conclusion": "Zero pairing of u and v makes every pairing on the span zero by bilinearity and alternation. Each resulting unordered triple is counted once.",
+      "definitions": "Two distinct nonzero binary vectors span a two-space whose three nonzero points are u, v and u+v. These give its projective line.",
+      "dependencies": "The point filter supplies nonzero vectors in U, submodule closure supplies sums, and the alternating binary form tests total isotropy.",
+      "hypotheses": "Cardinality three, membership in the point set, closure on distinct sums and zero pairings are exactly the finite-set conditions for such a line.",
+      "nonvacuity": "In the two-qubit word space, the first-component unit vectors on distinct qubits form an isotropic pair and generate a line.",
+      "quantifiers": "For each candidate point subset l the Lean predicate checks every pair of distinct members of l.",
+      "scope_and_credit": "Section 1 identifies polar-space lines with commuting triples. The Lean subset representation retains the paper’s incidence and line multiplicity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero local label contributes I, so identity factors occur even for nonzero word labels. All entries and matrix products are over the complex numbers.",
+      "clause": "canonical-observables",
+      "conclusion": "Each tensor entry is the product of the entries of the local matrices. The Lean matrix uses binary words of length N for both indices.",
+      "definitions": "The four binary labels select I, X, Z and Y in the stated order. The matrix Complex.I times XZ has off-diagonal entries minus i and i, as in the paper.",
+      "dependencies": "The fixed matrices and equations (2)–(3) specify the labels. The coordinate swap identifies the two descriptions of the same tensor observables.",
+      "hypotheses": "Each local factor is the canonical representative without an extra scalar. After swapping each local pair from Eq. (3), the paper gives these exact factors.",
+      "nonvacuity": "For the word with label (1,0) on the first qubit and (0,1) on the second, the corresponding first two factors are X and Z.",
+      "quantifiers": "For each word w there is one matrix P(w), with one fixed single-qubit Pauli matrix at every coordinate.",
+      "scope_and_credit": "The source uses the inherited Pauli labels from its set of unsigned words. This fixes the observable representatives used to count negative lines.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A product equal to positive identity is excluded from the negative set. The source gives positive and negative identity as the two possible line products.",
+      "clause": "negative-line-sign",
+      "conclusion": "Filtering the line set by equality to -1 counts exactly the triples whose ordinary complex matrix product has negative sign.",
+      "definitions": "The matrix index type Fin N → Fin 2 has 2^N elements. In the matrix ring of that size, -1 is the negative identity matrix.",
+      "dependencies": "The filter depends on the exact line set and canonical tensor observables. Matrix multiplication and its identity provide the product and comparison.",
+      "hypotheses": "The three pairings vanish by isotropy. By the source commutation rule the three tensor observables commute, so the chosen list order gives the stated product.",
+      "nonvacuity": "Section 2.1 records a three-negative-line pattern at N = 2. The negative-line predicate tests an actual matrix equality on an inhabited line set.",
+      "quantifiers": "Each isotropic line is tested by taking the product of its three point observables and comparing that matrix with minus identity.",
+      "scope_and_credit": "This is the line sign defined in §1 of the source and used in the Property (a) count. Section 2.3 studies contextuality degree separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source records cases of the parity pattern for three to five qubits and states its conjecture for all N ≥ 2, including the two-qubit case.",
+      "clause": "universal-odd-parity",
+      "conclusion": "The consequent asserts that each such doily has odd negative-line count. The proposed solution proves wishpool_target_prop in this direction.",
+      "definitions": "Odd is applied to the natural-number cardinality of the finite set of negative lines, with one element for each unordered triple.",
+      "dependencies": "The conclusion uses the frozen definitions of the linear domain and negative-line set. TrureTuring’s fixed result proves the corresponding all-N claim.",
+      "hypotheses": "The antecedents are the lower bound on N and the linear doily predicate. The canonical labels and the negative-line filter are built into the definitions.",
+      "nonvacuity": "The two-qubit doily and the first-two-coordinate subspace at every larger N are in scope, independently of any parity calculation.",
+      "quantifiers": "The target quantifies over every natural N at least two and every admissible embedded linear doily U for that N.",
+      "scope_and_credit": "The five paper authors conjecture the extension of Property (a) in §5.4. TrureTuring supplies the later formal proof. The source proves Property (b) separately.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bd63d58e3c2e61e554ebf999b774a31ba494ae1c7a64e78d8136c8fbd3e93884",
+  "repository": "lean4human/L4H-20261209-210328-FAD7-LinearDoilyNegativeLineParity",
+  "reviewer_operation": "site-review-5x0KODnCPZ4Y3Abg7qYtjtnPRCA5Q9cun5VulHUAWAc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README fixes the conjecture extending §5.4 Property (a) to every N ≥ 2. The audit follows §1 equations (1)–(3) for the finite binary word space, the symplectic pairing, the canonical matrix labeling and the sign of a line, and §2.2 for the linear PG(3,2) span. The clauses account for the whole domain, the zero radical, the point and line sets, the exact matrix product and the universal odd-count conclusion. The coordinate swap preserves the actual observables, so the same negative lines are counted. Property (b) has a separate proof in §5.4 and the questions in §6 have distinct objectives.",
+  "source_digest": "6a1f64004b7c8821ade6fd62ebfc6affb1c1d334697e809d24c6efca164f3fa7",
+  "target_id": "proposition"
+}

@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $N\\ge 2$, let $V=(\\mathbb{F}_2^2)^N$ with the symplectic pairing",
+      "id": "ambient-domain",
+      "lean_fragment": "∀ (N : ℕ), 2 ≤ N →\n    ∀ U : Submodule (ZMod 2) (Fin N → ZMod 2 × ZMod 2),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "B(u,v)=\\sum_{j=1}^{N}(x_jt_j+z_jy_j),\\qquad u_j=(x_j,z_j),\\quad v_j=(y_j,t_j).",
+      "id": "symplectic-pairing",
+      "lean_fragment": "∑ j, ((v j).1 * (w j).2 + (v j).2 * (w j).1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A linear $N$-qubit doily is the geometry of a four-dimensional subspace $U\\le V$ on which $B$ is nondegenerate.",
+      "id": "linear-doily",
+      "lean_fragment": "Module.finrank (ZMod 2) U = 4 ∧\n    ∀ u ∈ U, (∀ w ∈ U, linearDoilyB u w = 0) → u = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The points are the nonzero vectors of $U$.",
+      "id": "projective-points",
+      "lean_fragment": "Finset.univ.filter fun v => v ∈ U ∧ v ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The lines are the unordered triples $\\{u,v,u+v\\}$ for distinct nonzero $u,v\\in U$ with $B(u,v)=0$.",
+      "id": "isotropic-lines",
+      "lean_fragment": "(linearDoilyPoints U).powerset.filter fun l =>\n    l.card = 3 ∧ ∀ u ∈ l, ∀ v ∈ l, u ≠ v → u + v ∈ l ∧ linearDoilyB u v = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Label each point $w$ by the tensor product $P(w)$ of its single-qubit Pauli matrices, using $(0,0)\\mapsto I$, $(1,0)\\mapsto X$, $(0,1)\\mapsto Z$ and $(1,1)\\mapsto Y=\\mathrm{i}XZ$, with the canonical unsigned representatives.",
+      "id": "canonical-observables",
+      "lean_fragment": "let X : Matrix (Fin 2) (Fin 2) ℂ := !![0, 1; 1, 0]\n  let Z : Matrix (Fin 2) (Fin 2) ℂ := !![1, 0; 0, -1]\n  if p.1 = 0 then (if p.2 = 0 then 1 else Z)\n  else (if p.2 = 0 then X else Complex.I • (X * Z))\n\n/-- The tensor product of the canonical local Pauli matrices. -/\nnoncomputable def linearDoilyObservable {N : ℕ} (v : Fin N → ZMod 2 × ZMod 2) :\n    Matrix (Fin N → Fin 2) (Fin N → Fin 2) ℂ :=\n  Matrix.of fun x y => ∏ j, linearDoilyPauli (v j) (x j) (y j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A line is negative if the ordinary matrix product $P(u)P(v)P(u+v)$ is $-I_{2^N}$. The three matrices commute.",
+      "id": "negative-line-sign",
+      "lean_fragment": "(l.toList.map linearDoilyObservable).prod\n\n/-- A negative line has product minus the identity. -/\nnoncomputable def linearDoilyNegativeLines {N : ℕ}\n    (U : Submodule (ZMod 2) (Fin N → ZMod 2 × ZMod 2)) :\n    Finset (Finset (Fin N → ZMod 2 × ZMod 2)) := by\n  classical\n  exact (linearDoilyLines U).filter fun l => linearDoilyLineProduct l = -1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every $N\\ge 2$ every linear $N$-qubit doily has an odd number of negative lines.",
+      "id": "universal-odd-parity",
+      "lean_fragment": "∀ (N : ℕ), 2 ≤ N →\n    ∀ U : Submodule (ZMod 2) (Fin N → ZMod 2 × ZMod 2),\n      linearDoilyIsLinearDoily U → Odd (linearDoilyNegativeLines U).card",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-50ed15f31486de634d2da8c200c4272f792f64be",
+  "reading": {
+    "en": {
+      "contribution": "The target makes the doily geometry and the canonical Pauli signs explicit in Lean. The fixed TrureTuring declaration proves the universal parity assertion, and the prepared citation identifies the frozen definitions with that declaration.",
+      "credit": "Axel Muller, Metod Saniga, Alain Giorgetti, Henri de Boutray and Frédéric Holweck state the conjecture in §5.4 of arXiv:2206.03599v2. TrureTuring supplies the later formal proof at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+      "motivation": "The paper observes an odd number of negative lines in its linear doily classifications for three, four and five qubits. The conjecture asks whether this parity holds uniformly for every allowed qubit count.",
+      "statement": "For each integer $N\\ge 2$, let $V=(\\mathbb{F}_2^2)^N$ with the symplectic pairing\n$$\nB(u,v)=\\sum_{j=1}^{N}(x_jt_j+z_jy_j),\\qquad u_j=(x_j,z_j),\\quad v_j=(y_j,t_j).\n$$\nA linear $N$-qubit doily is the geometry of a four-dimensional subspace $U\\le V$ on which $B$ is nondegenerate. The points are the nonzero vectors of $U$. The lines are the unordered triples $\\{u,v,u+v\\}$ for distinct nonzero $u,v\\in U$ with $B(u,v)=0$.\n\nLabel each point $w$ by the tensor product $P(w)$ of its single-qubit Pauli matrices, using $(0,0)\\mapsto I$, $(1,0)\\mapsto X$, $(0,1)\\mapsto Z$ and $(1,1)\\mapsto Y=\\mathrm{i}XZ$, with the canonical unsigned representatives. A line is negative if the ordinary matrix product $P(u)P(v)P(u+v)$ is $-I_{2^N}$. The three matrices commute.\n\nProve that for every $N\\ge 2$ every linear $N$-qubit doily has an odd number of negative lines.",
+      "title": "Muller–Saniga–Giorgetti–de Boutray–Holweck conjecture on odd negative-line counts in linear doilies"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 命题明确刻画线性 doily 的几何结构和标准泡利矩阵的线积符号。TrureTuring 的固定声明证明全称奇性结论，引用文件把该声明的定义与冻结定义对应起来。",
+      "credit": "Axel Muller、Metod Saniga、Alain Giorgetti、Henri de Boutray 和 Frédéric Holweck 在 arXiv:2206.03599v2 第 5.4 节提出这一猜想。TrureTuring 在提交 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 的固定声明中给出后续形式化证明。",
+      "motivation": "论文在三、四、五量子比特的线性 doily 分类中观察到负线数为奇数。猜想询问这种奇性是否对所有允许的量子比特数都成立。",
+      "statement": "对每个整数 $N\\ge 2$，令 $V=(\\mathbb{F}_2^2)^N$，其辛配对为\n$$\nB(u,v)=\\sum_{j=1}^{N}(x_jt_j+z_jy_j),\\qquad u_j=(x_j,z_j),\\quad v_j=(y_j,t_j).\n$$\n线性 $N$ 量子比特 doily 由四维子空间 $U\\le V$ 给出，其中 $B$ 在 $U$ 上的限制非退化。它的点是 $U$ 的非零向量。它的线是无序三元集 $\\{u,v,u+v\\}$，其中 $u,v\\in U$ 非零且互异，并且 $B(u,v)=0$。\n\n将每个点 $w$ 标记为对应的单量子比特泡利矩阵的张量积 $P(w)$。局部标记取标准无附加符号的代表元 $(0,0)\\mapsto I$、$(1,0)\\mapsto X$、$(0,1)\\mapsto Z$、$(1,1)\\mapsto Y=\\mathrm{i}XZ$。一条线称为负线，当且仅当通常的矩阵乘积 $P(u)P(v)P(u+v)$ 等于 $-I_{2^N}$。同一条线上的三个矩阵两两可交换。\n\n证明对每个 $N\\ge 2$，每个线性 $N$ 量子比特 doily 的负线数都是奇数。",
+      "title": "Muller、Saniga、Giorgetti、de Boutray 与 Holweck 的线性 doily 负线数奇性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-210328-FAD7-LinearDoilyNegativeLineParity",
+  "review_scope": {
+    "boundary_cases": "At N = 2, U is the entire binary four-space. The zero vector is excluded from the point set, equal pairs cannot generate a three-point line, and the radical condition excludes degenerate four-spaces.",
+    "correspondence": {
+      "conclusion": "For every admissible U, the number of distinct totally isotropic triples whose three canonical observables multiply to minus the identity is odd.",
+      "correspondence": "The source doily points fill the projective span. A radical point would be collinear with fourteen others, contradicting the six collinear neighbors of a doily point. A nondegenerate four-space conversely gives W(3,2). Swapping each local binary pair preserves the symplectic form and identifies the exact Pauli observables.",
+      "definitions": "Section 1, equations (1)–(3), gives the binary symplectic form and canonical Pauli labels, and defines a negative line by the negative identity product. Section 2.2 defines the linear class by its PG(3,2) span.",
+      "hypotheses": "The natural qubit count satisfies N ≥ 2. The span is a four-dimensional binary subspace with zero radical, and each point receives the actual canonical tensor observable.",
+      "reviewer": "site-review-5x0KODnCPZ4Y3Abg7qYtjtnPRCA5Q9cun5VulHUAWAc",
+      "scope": "The frozen proposition formalizes the full all-qubit Property (a) conjecture. Property (b), the §6 questions about polar pairs, and higher-rank counting and classification have separate source coordinates and mathematical claims.",
+      "source_statement": "ArXiv:2206.03599v2, printed and PDF page 18, §5.4 Property (a) and its immediately following conjecture assert odd negative-line parity for every linear N-qubit doily with N ≥ 2."
+    },
+    "dependencies": "The manuscript uses the binary projective and symplectic descriptions in §1 and §2.2. The frozen target imports Mathlib and defines the objects directly. The prepared proof cites the matching TrureTuring result at its fixed revision.",
+    "domains": "Subspaces and symplectic pairings use the binary field. The Pauli tensor operators are square matrices over the complex numbers indexed by length-N binary words, and cardinalities are natural numbers.",
+    "nonvacuity": "For each N ≥ 2, the subspace supported on the first two qubits has binary dimension four and the standard nondegenerate symplectic form. Its isotropic line set includes the line generated by first-component unit vectors on two distinct qubits.",
+    "preparer": "site-publication-50ed15f31486de634d2da8c200c4272f792f64be",
+    "reviewer": "site-review-5x0KODnCPZ4Y3Abg7qYtjtnPRCA5Q9cun5VulHUAWAc",
+    "source_sha256": "6a1f64004b7c8821ade6fd62ebfc6affb1c1d334697e809d24c6efca164f3fa7",
+    "target_digest": "4802127aeca20efc27f7f6ca63aa646664b4d6668294820fc39784293cb5e31b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Axel Muller",
+      "Metod Saniga",
+      "Alain Giorgetti",
+      "Henri de Boutray",
+      "Frédéric Holweck"
+    ],
+    "locator": "§5.4, “Specific behavior of linear doilies”, printed and PDF p. 18, Property (a) and the conjecture extending it to every N ≥ 2. The definition of a linear doily is in §2.2 (p. 5). The pairing, Pauli labels and negative-line convention are in §1, Eqs. (1)–(3) (pp. 2–3).",
+    "path": "README.md",
+    "prior_credit": "The five authors observe odd parity for linear doilies in their three-, four- and five-qubit results and conjecture it for every N ≥ 2 in §5.4. The TrureTuring team proves the full conjecture in D5.S3.Quantum.Contextuality.LinearDoilyNegativeLineParity.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+    "revision": "50ed15f31486de634d2da8c200c4272f792f64be",
+    "sha256": "6a1f64004b7c8821ade6fd62ebfc6affb1c1d334697e809d24c6efca164f3fa7"
+  },
+  "source_digest": "6a1f64004b7c8821ade6fd62ebfc6affb1c1d334697e809d24c6efca164f3fa7",
+  "sources": {
+    "README.md": {
+      "sha256": "6a1f64004b7c8821ade6fd62ebfc6affb1c1d334697e809d24c6efca164f3fa7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The canonical unsigned Pauli matrix of a single binary label. -/\nnoncomputable def linearDoilyPauli (p : ZMod 2 × ZMod 2) :\n    Matrix (Fin 2) (Fin 2) ℂ :=\n  let X : Matrix (Fin 2) (Fin 2) ℂ := !![0, 1; 1, 0]\n  let Z : Matrix (Fin 2) (Fin 2) ℂ := !![1, 0; 0, -1]\n  if p.1 = 0 then (if p.2 = 0 then 1 else Z)\n  else (if p.2 = 0 then X else Complex.I • (X * Z))\n\n/-- The tensor product of the canonical local Pauli matrices. -/\nnoncomputable def linearDoilyObservable {N : ℕ} (v : Fin N → ZMod 2 × ZMod 2) :\n    Matrix (Fin N → Fin 2) (Fin N → Fin 2) ℂ :=\n  Matrix.of fun x y => ∏ j, linearDoilyPauli (v j) (x j) (y j)\n\n/-- The binary symplectic pairing. -/\ndef linearDoilyB {N : ℕ} (v w : Fin N → ZMod 2 × ZMod 2) : ZMod 2 :=\n  ∑ j, ((v j).1 * (w j).2 + (v j).2 * (w j).1)\n\n/-- A four-dimensional binary subspace whose restricted pairing has zero radical. -/\ndef linearDoilyIsLinearDoily {N : ℕ}\n    (U : Submodule (ZMod 2) (Fin N → ZMod 2 × ZMod 2)) : Prop :=\n  Module.finrank (ZMod 2) U = 4 ∧\n    ∀ u ∈ U, (∀ w ∈ U, linearDoilyB u w = 0) → u = 0\n\n/-- Projective points over the binary field are the nonzero vectors. -/\nnoncomputable def linearDoilyPoints {N : ℕ}\n    (U : Submodule (ZMod 2) (Fin N → ZMod 2 × ZMod 2)) :\n    Finset (Fin N → ZMod 2 × ZMod 2) := by\n  classical\n  exact Finset.univ.filter fun v => v ∈ U ∧ v ≠ 0\n\n/-- Each isotropic line is an unordered triple of the form {u, v, u + v}. -/\nnoncomputable def linearDoilyLines {N : ℕ}\n    (U : Submodule (ZMod 2) (Fin N → ZMod 2 × ZMod 2)) :\n    Finset (Finset (Fin N → ZMod 2 × ZMod 2)) := by\n  classical\n  exact (linearDoilyPoints U).powerset.filter fun l =>\n    l.card = 3 ∧ ∀ u ∈ l, ∀ v ∈ l, u ≠ v → u + v ∈ l ∧ linearDoilyB u v = 0\n\n/-- The ordinary matrix product, independent of order on an isotropic line. -/\nnoncomputable def linearDoilyLineProduct {N : ℕ} (l : Finset (Fin N → ZMod 2 × ZMod 2)) :\n    Matrix (Fin N → Fin 2) (Fin N → Fin 2) ℂ :=\n  (l.toList.map linearDoilyObservable).prod\n\n/-- A negative line has product minus the identity. -/\nnoncomputable def linearDoilyNegativeLines {N : ℕ}\n    (U : Submodule (ZMod 2) (Fin N → ZMod 2 × ZMod 2)) :\n    Finset (Finset (Fin N → ZMod 2 × ZMod 2)) := by\n  classical\n  exact (linearDoilyLines U).filter fun l => linearDoilyLineProduct l = -1\n\n/-- Property (a) of §5.4 for every number of qubits N ≥ 2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (N : ℕ), 2 ≤ N →\n    ∀ U : Submodule (ZMod 2) (Fin N → ZMod 2 × ZMod 2),\n      linearDoilyIsLinearDoily U → Odd (linearDoilyNegativeLines U).card\n",
+    "state": "preparing",
+    "target_digest": "4802127aeca20efc27f7f6ca63aa646664b4d6668294820fc39784293cb5e31b"
+  },
+  "target_id": "proposition"
+}
